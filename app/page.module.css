@@ -1,0 +1,679 @@
+.page {
+    min-height: 500vh;
+    position: relative;
+    overflow-x: hidden;
+    color: white;
+    background: linear-gradient(
+            to bottom,
+            #080018 0%,
+            #34116b 25%,
+            #6d5dfc 52%,
+            #7cc7ff 78%,
+            #62b6ff 100%
+    );
+}
+
+.page:not(.started) {
+    background: #62b6ff;
+}
+
+.title {
+    margin-top: auto;
+    margin-bottom: 40px;
+    font-size: clamp(2.8rem, 6vw, 5rem);
+    font-weight: 900;
+    text-align: center;
+    letter-spacing: 2px;
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.4);
+}
+
+.skyOverlay {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+            radial-gradient(white 1px, transparent 1px),
+            radial-gradient(white 1px, transparent 1px);
+    background-size: 90px 90px, 140px 140px;
+    background-position: 10px 30px, 70px 90px;
+    opacity: 0;
+    z-index: 1;
+    transition: opacity 0.7s ease;
+}
+
+.page.inSpace .skyOverlay {
+    opacity: 0.45;
+}
+
+.shootingStars {
+    position: fixed;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.7s ease;
+}
+
+.page.inSpace .shootingStars {
+    opacity: 1;
+}
+
+.shootingStars span {
+    position: absolute;
+    width: 160px;
+    height: 2px;
+    background: linear-gradient(90deg, white, transparent);
+    border-radius: 999px;
+    filter: drop-shadow(0 0 8px white);
+    transform: rotate(-35deg);
+    animation: shoot 3s linear infinite;
+}
+
+.shootingStars span:nth-child(1) {
+    top: 20%;
+    left: 80%;
+}
+
+.shootingStars span:nth-child(2) {
+    top: 45%;
+    left: 70%;
+    animation-delay: 1s;
+}
+
+.shootingStars span:nth-child(3) {
+    top: 65%;
+    left: 90%;
+    animation-delay: 2s;
+}
+
+.page::after {
+    content: "";
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 120px;
+    background: linear-gradient(#4ade80, #15803d);
+    z-index: 3;
+    pointer-events: none;
+    transition: opacity 0.7s ease;
+}
+
+.page.started::after {
+    opacity: 0;
+}
+
+.names {
+    position: fixed;
+    top: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 28px;
+    z-index: 100;
+    font-weight: 800;
+    font-size: 1.1rem;
+    background: rgba(255, 255, 255, 0.18);
+    padding: 12px 24px;
+    border-radius: 999px;
+    backdrop-filter: blur(10px);
+}
+
+.raceScene {
+    position: fixed;
+    inset: 0;
+    height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1.1fr 1fr;
+    align-items: center;
+    z-index: 50;
+    pointer-events: none;
+}
+
+.middle {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.infoCard {
+    margin-top: auto;
+    margin-bottom: auto;
+    max-width: 460px;
+    max-height: 70vh;
+    overflow-y: auto;
+    text-align: center;
+    padding: 28px;
+    border-radius: 28px;
+    background: rgba(255, 255, 255, 0.16);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.2);
+}
+
+.infoCard h1 {
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+
+.infoCard p {
+    font-size: 1.6rem;
+    line-height: 1.7;
+    font-weight: 500;
+    white-space: pre-line;
+}
+
+.infoCardSmall {
+    max-width: 800px;
+    padding: 22px 36px;
+}
+
+.infoCardSmall h1 {
+    font-size: clamp(1.2rem, 2vw, 1.8rem);
+}
+
+.infoCardSmall p {
+    font-size: clamp(0.95rem, 1.5vw, 1.2rem);
+    line-height: 1.4;
+}
+
+.cardImage {
+    width: 100%;
+    max-width: 280px;
+    height: 160px;
+    object-fit: contain;
+    display: block;
+    margin: 12px auto 18px;
+}
+
+/* Start Button */
+.btn {
+    position: relative;
+    margin-top: auto;
+    margin-bottom: 145px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 13rem;
+    height: 3rem;
+    overflow: hidden;
+    cursor: pointer;
+    backdrop-filter: blur(1rem);
+    border-radius: 5rem;
+    transition: 0.5s;
+    animation: gradient301 5s ease infinite;
+    border: double 4px transparent;
+    background-size: 300% 300%;
+    background-image:
+            linear-gradient(#212121, #212121),
+            linear-gradient(
+                    137.48deg,
+                    #ffdb3b 10%,
+                    #fe53bb 45%,
+                    #8f51ea 67%,
+                    #0044ff 87%
+            );
+    background-origin: border-box;
+    background-clip: content-box, border-box;
+    pointer-events: auto;
+}
+
+.buttonText {
+    z-index: 2;
+    font-size: 12px;
+    letter-spacing: 5px;
+    color: white;
+    text-shadow: 0 0 4px white;
+}
+
+.containerStars {
+    position: absolute;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    transition: 0.5s;
+    border-radius: 5rem;
+}
+
+.buttonStars {
+    position: relative;
+    background: transparent;
+    width: 200rem;
+    height: 200rem;
+}
+
+.buttonStars::after {
+    content: "";
+    position: absolute;
+    top: -10rem;
+    left: -100rem;
+    width: 100%;
+    height: 100%;
+    animation: animStarRotate 90s linear infinite;
+    background-image: radial-gradient(#ffffff 1px, transparent 1%);
+    background-size: 50px 50px;
+}
+
+.buttonStars::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -50%;
+    width: 170%;
+    height: 500%;
+    animation: animStar 60s linear infinite;
+    background-image: radial-gradient(#ffffff 1px, transparent 1%);
+    background-size: 50px 50px;
+    opacity: 0.5;
+}
+
+.glow {
+    position: absolute;
+    display: flex;
+    width: 12rem;
+}
+
+.circle {
+    width: 100%;
+    height: 30px;
+    filter: blur(2rem);
+    animation: pulse3011 4s infinite;
+    z-index: -1;
+}
+
+.circle:nth-of-type(1) {
+    background: rgba(254, 83, 186, 0.636);
+}
+
+.circle:nth-of-type(2) {
+    background: rgba(142, 81, 234, 0.704);
+}
+
+.btn:hover .containerStars {
+    z-index: 1;
+    background-color: #212121;
+}
+
+.btn:hover {
+    transform: scale(1.1);
+}
+
+.btn:active {
+    border: double 4px #fe53bb;
+    animation: none;
+}
+
+.btn:active .circle {
+    background: #fe53bb;
+}
+
+/* Rockets */
+.rocketWrap {
+    display: flex;
+    justify-content: center;
+    position: relative;
+    z-index: 60;
+}
+
+.rocket {
+    position: relative;
+    width: 130px;
+    height: 280px;
+    animation: float 1.8s ease-in-out infinite alternate;
+}
+
+.page.started .rocket {
+    animation:
+            float 1.4s ease-in-out infinite alternate,
+            shake 0.18s infinite;
+}
+
+.winnerRocket {
+    animation:
+            winnerDance 0.7s infinite alternate,
+            winnerGlow 1s infinite alternate !important;
+}
+
+.winnerBadge {
+    position: absolute;
+    top: -85px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 4rem;
+    filter: drop-shadow(0 0 20px gold);
+    animation: trophyBounce 0.7s infinite alternate;
+}
+
+.rocketTip {
+    width: 0;
+    height: 0;
+    border-left: 65px solid transparent;
+    border-right: 65px solid transparent;
+    border-bottom: 95px solid #ef4444;
+}
+
+.rocketBody {
+    width: 130px;
+    height: 155px;
+    background: linear-gradient(to right, #d1d5db, white, #9ca3af);
+    border-radius: 0 0 60px 60px;
+    position: relative;
+    border: 3px solid rgba(255, 255, 255, 0.5);
+}
+
+.window {
+    position: absolute;
+    top: 30px;
+    left: 50%;
+    width: 48px;
+    height: 48px;
+    transform: translateX(-50%);
+    border-radius: 50%;
+    background: #38bdf8;
+    border: 7px solid #1e3a8a;
+}
+
+.rocketLabel {
+    position: absolute;
+    bottom: 35px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #111827;
+    font-size: 1.2rem;
+    font-weight: 1000;
+    letter-spacing: 2px;
+}
+
+.finLeft,
+.finRight {
+    position: absolute;
+    bottom: 38px;
+    width: 44px;
+    height: 80px;
+    background: #ef4444;
+}
+
+.finLeft {
+    left: -34px;
+    border-radius: 30px 0 0 30px;
+}
+
+.finRight {
+    right: -34px;
+    border-radius: 0 30px 30px 0;
+}
+
+.engine {
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    width: 58px;
+    height: 24px;
+    transform: translateX(-50%);
+    background: #374151;
+    border-radius: 0 0 16px 16px;
+}
+
+.fire {
+    position: absolute;
+    bottom: -82px;
+    left: 50%;
+    width: 56px;
+    height: 100px;
+    transform: translateX(-50%);
+    background: linear-gradient(to bottom, #fef08a, #f97316, #dc2626);
+    clip-path: polygon(50% 100%, 0 0, 50% 25%, 100% 0);
+    animation: flame 0.18s infinite alternate;
+    opacity: 0;
+}
+
+.fireOn {
+    opacity: 1;
+}
+
+/* Clouds */
+.clouds {
+    position: fixed;
+    inset: 0;
+    z-index: 4;
+    pointer-events: none;
+    opacity: 1;
+    transition: opacity 0.7s ease;
+}
+
+.page.inSpace .clouds {
+    opacity: 0;
+}
+
+.cloudOne,
+.cloudTwo,
+.cloudThree {
+    position: absolute;
+    background: white;
+    border-radius: 999px;
+    opacity: 0.75;
+    animation: cloudMove 30s linear infinite;
+}
+
+.cloudOne {
+    top: 22%;
+    left: -200px;
+    width: 160px;
+    height: 55px;
+}
+
+.cloudTwo {
+    top: 38%;
+    left: -350px;
+    width: 230px;
+    height: 70px;
+    animation-duration: 42s;
+}
+
+.cloudThree {
+    top: 58%;
+    left: -260px;
+    width: 190px;
+    height: 60px;
+    animation-duration: 35s;
+}
+
+/* Moon */
+.scrollSpace {
+    position: relative;
+    z-index: 5;
+    min-height: 500vh;
+    pointer-events: none;
+}
+
+.moonSection {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: start;
+    padding-top: 120px;
+    text-align: center;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+.page.started .moonSection {
+    opacity: 1;
+}
+
+.moon {
+    font-size: 11rem;
+    filter: drop-shadow(0 0 50px white);
+}
+
+/* Animations */
+@keyframes shoot {
+    0% {
+        transform: translate(0, 0) rotate(-35deg);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translate(-900px, 520px) rotate(-35deg);
+        opacity: 0;
+    }
+}
+
+@keyframes float {
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(-24px);
+    }
+}
+
+@keyframes shake {
+    0% {
+        rotate: -1deg;
+    }
+
+    100% {
+        rotate: 1deg;
+    }
+}
+
+@keyframes flame {
+    from {
+        height: 85px;
+        opacity: 0.85;
+    }
+
+    to {
+        height: 120px;
+        opacity: 1;
+    }
+}
+
+@keyframes cloudMove {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(calc(100vw + 500px));
+    }
+}
+
+@keyframes winnerDance {
+    from {
+        transform: translateY(-25px) rotate(-8deg) scale(1.05);
+    }
+
+    to {
+        transform: translateY(-55px) rotate(8deg) scale(1.18);
+    }
+}
+
+@keyframes winnerGlow {
+    from {
+        filter: drop-shadow(0 0 10px white);
+    }
+
+    to {
+        filter: drop-shadow(0 0 35px gold);
+    }
+}
+
+@keyframes trophyBounce {
+    from {
+        transform: translateX(-50%) translateY(0);
+    }
+
+    to {
+        transform: translateX(-50%) translateY(-20px);
+    }
+}
+
+@keyframes animStar {
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(-135rem);
+    }
+}
+
+@keyframes animStarRotate {
+    from {
+        transform: rotate(360deg);
+    }
+
+    to {
+        transform: rotate(0);
+    }
+}
+
+@keyframes gradient301 {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+@keyframes pulse3011 {
+    0% {
+        transform: scale(0.75);
+        box-shadow: 0 0 0 0 rgba(0, 0, 0, 0.7);
+    }
+
+    70% {
+        transform: scale(1);
+        box-shadow: 0 0 0 10px rgba(0, 0, 0, 0);
+    }
+
+    100% {
+        transform: scale(0.75);
+        box-shadow: 0 0 0 0 rgba(0, 0, 0, 0);
+    }
+}
+
+@media (max-width: 800px) {
+    .raceScene {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .middle {
+        position: fixed;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 100%;
+    }
+
+    .names {
+        gap: 14px;
+        font-size: 0.9rem;
+    }
+
+    .rocket {
+        scale: 0.7;
+    }
+
+    .infoCard {
+        max-width: 320px;
+    }
+}
